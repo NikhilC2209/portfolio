@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Rating from './Rating.astro';
 import QuoteTile from './QuoteTile.astro';
 import CollageTile from './CollageTile.astro';
-import { formatDate, hasBody, headingSize, isLong, kindOf, labelOf, orientationOf, type FeedEntry } from './feed';
+import { formatDate, hasBody, headingSize, inlineMd, isLong, kindOf, labelOf, orientationOf, type FeedEntry } from './feed';
 import Arrow from '../Arrow.astro';
 
 interface Props {
@@ -87,7 +87,7 @@ const imageClass = horizontal
           <Image src={data.image} alt={data.alt} widths={widths} sizes={sizes} class={imageClass} loading="lazy" />
         )}
 
-        {!hasBody(entry) && data.caption && <p class="m-0 font-mono text-xs text-dk-text">{data.caption}</p>}
+        {data.caption && <p class="caption m-0 font-mono text-xs text-dk-text" set:html={inlineMd(data.caption)} />}
       </div>
 
       {hasBody(entry) && (

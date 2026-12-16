@@ -33,15 +33,14 @@ const sizes = '(min-width: 1800px) 330px, (min-width: 1024px) 290px, (min-width:
 
     {data.title && <h2 class:list={['m-0 font-heading text-secondary whitespace-pre-line', headingSize(data.title, 'tile', 1, data.size)]}>{data.title}</h2>}
 
-    {hasBody(entry) ? (
+    {data.caption && <p class="caption m-0 font-mono text-xs text-dk-text" set:html={inlineMd(data.caption)} />}
+    {hasBody(entry) && (
       <div class="flex flex-col gap-3 min-w-0">
         <div class:list={['tile-body text-base leading-relaxed text-text', long && 'clamped']}>
           <Content />
         </div>
         {long && <span class="font-mono text-xs tracking-[0.1em] text-secondary">Continue reading <Arrow class="ml-1" /></span>}
       </div>
-    ) : (
-      data.caption && <p class="caption m-0 font-mono text-xs text-dk-text" set:html={inlineMd(data.caption)} />
     )}
   </div>
 </a>

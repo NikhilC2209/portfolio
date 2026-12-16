@@ -30,7 +30,8 @@ const feed = defineCollection({
       // it follows the text's length: short → xl, paragraph-length → sm
       // (headingSize in src/components/feed/feed.ts).
       size: z.enum(['xl', 'lg', 'md', 'sm']).optional(),
-      // Caption under a photo; ignored when the post has body text
+      // A short line under the picture (credit, where/when). Works on every kind of
+      // post; takes inline markdown.
       caption: z.string().optional(),
       media: z
         .object({

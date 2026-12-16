@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { formatDate, hasBody, headingSize, isLandscape, isLong, labelOf, type FeedEntry } from './feed';
+import { formatDate, hasBody, headingSize, inlineMd, isLandscape, isLong, labelOf, type FeedEntry } from './feed';
 import Arrow from '../Arrow.astro';
 
 interface Props {
@@ -36,6 +36,7 @@ const banner = !!data.image && isLandscape(data.image);
         <p class="m-0 font-mono text-xs tracking-wide text-dk-text">
           <b class="font-semibold text-secondary">{quote.by}</b>{quote.source && ` · ${quote.source}`}
         </p>
+        {data.caption && <p class="caption m-0 font-mono text-xs text-dk-text" set:html={inlineMd(data.caption)} />}
       </div>
       {hasBody(entry) && (
         <div class:list={['flex flex-col gap-2 min-w-0', banner ? 'sm:self-center' : 'pt-1']}>

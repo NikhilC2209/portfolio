@@ -17,6 +17,11 @@ const { data } = entry;
 const kind = kindOf(entry);
 const { Content } = await entry.render();
 
+// The caption goes under the picture when there is one (after the quote on a quote
+// post, over the pictures on a collage), otherwise just before the body.
+const caption = data.caption ? inlineMd(data.caption) : '';
+const captionClass = 'caption m-0 font-mono text-sm text-dk-text';
+
 // A collage's lightbox opens each picture at full size (capped at 1600px wide).
 const gallery = data.gallery
   ? await Promise.all(
@@ -53,11 +58,12 @@ const gallery = data.gallery
         )}
       </div>
     )}
+    {kind === 'quote' && caption && <p class={captionClass} set:html={caption} />}
 
     {kind !== 'quote' && data.image && (
       <Image src={data.image} alt={data.alt} widths={[800, 1600]} sizes="(min-width: 768px) 768px, 100vw" class="hud-frame block w-full h-auto" />
     )}
-    {kind === 'photo' && data.caption && <p class="caption m-0 font-mono text-sm text-dk-text" set:html={inlineMd(data.caption)} />}
+    {kind !== 'quote' && data.image && caption && <p class={captionClass} set:html={caption} />}
 
     {kind !== 'media' && kind !== 'quote' && data.title && (
       <h1 class:list={['m-0 font-display whitespace-pre-line', headingSize(data.title, 'page', 0, data.size)]}>{data.title}</h1>
@@ -83,12 +89,14 @@ const gallery = data.gallery
       </a>
     )}
 
+    {kind !== 'quote' && kind !== 'collage' && !data.image && caption && <p class={captionClass} set:html={caption} />}
+
     {hasBody(entry) && (
       <div class="content">
         <Content />
       </div>
     )}
-    {kind === 'collage' && !hasBody(entry) && data.caption && <p class="caption m-0 font-mono text-sm text-dk-text" set:html={inlineMd(data.caption)} />}
+    {kind === 'collage' && caption && <p class={captionClass} set:html={caption} />}
 
     {kind === 'collage' && (
       <>
