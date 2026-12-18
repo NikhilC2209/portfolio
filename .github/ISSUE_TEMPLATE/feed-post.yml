@@ -1,0 +1,139 @@
+# Write a feed post from a phone. .github/workflows/feed-post.yml turns the issue into
+# src/content/feed/<date>-<slug>.md on a `post/<issue number>` branch, Cloudflare Pages
+# builds a preview of that branch, and the link is commented on the issue.
+#
+# The labels below are read by scripts/feed-bot.mjs (the F table): rename one there too.
+name: Feed post
+description: Write a post for the activity feed. A preview link gets commented here.
+title: "Feed post"
+labels: [feed]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything is optional: fill in only what the post needs. A preview link is commented here a couple of minutes after you submit, and again after every edit.
+        **Comment `/publish` to put it on the site.** Close the issue to throw it away.
+
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Heading for the post. Media posts use the media title instead.
+
+  - type: textarea
+    id: text
+    attributes:
+      label: Text
+      description: The post itself, in markdown. Pictures attached here appear inside the text.
+
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Attach one picture, or two or more for a collage. With a quote, media card or link, the first picture goes on the tile and the rest go under the text.
+
+  - type: textarea
+    id: photo-descriptions
+    attributes:
+      label: Photo descriptions
+      description: "One line per photo, in order: `alt text | caption`. The caption is optional; it shows under a photo with no text, and under each print of a collage."
+      placeholder: Cherry red tree | This colour looks unreal
+
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma separated.
+      placeholder: Games, DC
+
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: "YYYY-MM-DD HH:MM in Eastern time. Left empty: when the issue was opened."
+      placeholder: 2026-12-18 21:30
+
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Layout
+      description: Left empty, it follows the picture's shape.
+      options: [Vertical, Horizontal]
+
+  - type: dropdown
+    id: heading-size
+    attributes:
+      label: Heading size
+      description: Left empty, it follows the length of the heading.
+      options: [xl, lg, md, sm]
+
+  - type: markdown
+    attributes:
+      value: "**Media card**: a game, film, show, book, album or comic. Needs a kind and a title."
+
+  - type: dropdown
+    id: media-kind
+    attributes:
+      label: Media kind
+      options: [game, film, show, book, album, comic]
+
+  - type: input
+    id: media-title
+    attributes:
+      label: Media title
+
+  - type: input
+    id: media-status
+    attributes:
+      label: Media status
+      placeholder: playing, finished, dropped, rewatch…
+
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Rating
+      options: ["0", "0.5", "1", "1.5", "2", "2.5", "3", "3.5", "4", "4.5", "5"]
+
+  - type: input
+    id: media-details
+    attributes:
+      label: Media details
+      description: Shown after the rating.
+      placeholder: PC · 38 h
+
+  - type: markdown
+    attributes:
+      value: "**Link**: a link with your note (the Text) under it."
+
+  - type: input
+    id: link-url
+    attributes:
+      label: Link URL
+      placeholder: https://
+
+  - type: input
+    id: link-title
+    attributes:
+      label: Link title
+      description: Left empty, the site's name.
+
+  - type: markdown
+    attributes:
+      value: "**Quote**: someone else's words. Needs the quote and who said it; the Text is your comment under it."
+
+  - type: textarea
+    id: quote
+    attributes:
+      label: Quote
+
+  - type: input
+    id: quote-by
+    attributes:
+      label: Quote by
+      description: A person or a character.
+
+  - type: input
+    id: quote-source
+    attributes:
+      label: Quote source
+      description: The film, book, game, episode, year…
