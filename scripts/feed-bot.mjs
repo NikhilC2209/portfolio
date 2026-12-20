@@ -50,6 +50,10 @@ const F = {
   quoteSource: 'Quote source',
 };
 
+// Dropdowns left empty are submitted as "None" rather than "_No response_". Only these
+// fields treat it as empty: "None" typed into a text field is a real answer.
+const DROPDOWNS = new Set([F.layout, F.size, F.mediaKind, F.rating]);
+
 // A mistake in the issue: commented back to it rather than treated as a crash.
 class UserError extends Error {}
 
@@ -108,7 +112,8 @@ function parseForm(body) {
   const flush = () => {
     if (!current) return;
     const value = buf.join('\n').trim();
-    out[current] = value === '_No response_' ? '' : value;
+    const empty = value === '_No response_' || (DROPDOWNS.has(current) && value === 'None');
+    out[current] = empty ? '' : value;
   };
   for (const line of body.replace(/\r\n/g, '\n').split('\n')) {
     const m = line.match(/^### (.+?)\s*$/);
